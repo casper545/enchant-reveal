@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.enchantreveal.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MerchantScreenMixin", "GuiGraphicsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
