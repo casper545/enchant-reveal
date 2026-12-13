@@ -41,15 +41,13 @@ public abstract class GuiGraphicsMixin {
         }
         if (names.isEmpty()) return;
 
-        GuiGraphics self = (GuiGraphics) (Object) this;
-        self.pose().pushPose();
-        self.pose().translate(x - 2, y - 10, 300);
-        self.pose().scale(0.5F, 0.5F, 1.0F);
+              GuiGraphics self = (GuiGraphics) (Object) this;
+        self.pose().pushMatrix();
+        self.pose().translate(x - 2, y - 10);
+        self.pose().scale(0.5F, 0.5F);
         int lineY = 0;
         for (Component name : names) {
             self.drawString(font, name, 0, lineY, 0xFFFFFF, true);
             lineY += 9;
         }
-        self.pose().popPose();
-    }
-}
+        self.pose().popMatrix();
